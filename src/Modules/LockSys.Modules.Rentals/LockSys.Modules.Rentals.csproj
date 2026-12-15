@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../LockSys.Modules.Rentals.Contracts/LockSys.Modules.Rentals.Contracts.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/LockSys.BuildingBlocks.Contracts/LockSys.BuildingBlocks.Contracts.csproj" />
+  </ItemGroup>
+</Project>

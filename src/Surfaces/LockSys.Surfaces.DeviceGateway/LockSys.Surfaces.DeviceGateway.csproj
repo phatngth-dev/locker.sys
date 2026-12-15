@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../BuildingBlocks/LockSys.BuildingBlocks.Contracts/LockSys.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/LockSys.BuildingBlocks.Tenancy/LockSys.BuildingBlocks.Tenancy.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/LockSys.BuildingBlocks.Identity/LockSys.BuildingBlocks.Identity.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Facilities.Contracts/LockSys.Modules.Facilities.Contracts.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.AccessCredentials.Contracts/LockSys.Modules.AccessCredentials.Contracts.csproj" />
+  </ItemGroup>
+</Project>

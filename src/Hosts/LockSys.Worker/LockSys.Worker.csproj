@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../BuildingBlocks/LockSys.BuildingBlocks.Contracts/LockSys.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/LockSys.BuildingBlocks.Messaging/LockSys.BuildingBlocks.Messaging.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/LockSys.BuildingBlocks.Persistence/LockSys.BuildingBlocks.Persistence.csproj" />
+    <ProjectReference Include="../../ServiceDefaults/LockSys.ServiceDefaults/LockSys.ServiceDefaults.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Tenants/LockSys.Modules.Tenants.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Facilities/LockSys.Modules.Facilities.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.AssignmentEngine/LockSys.Modules.AssignmentEngine.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.AccessCredentials/LockSys.Modules.AccessCredentials.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Parcels/LockSys.Modules.Parcels.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.ItAssets/LockSys.Modules.ItAssets.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Evidence/LockSys.Modules.Evidence.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Keys/LockSys.Modules.Keys.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Rentals/LockSys.Modules.Rentals.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Billing/LockSys.Modules.Billing.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Maintenance/LockSys.Modules.Maintenance.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Notifications/LockSys.Modules.Notifications.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.IdentityUsers/LockSys.Modules.IdentityUsers.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.Integrations/LockSys.Modules.Integrations.csproj" />
+    <ProjectReference Include="../../Modules/LockSys.Modules.PricingPlans/LockSys.Modules.PricingPlans.csproj" />
+  </ItemGroup>
+</Project>

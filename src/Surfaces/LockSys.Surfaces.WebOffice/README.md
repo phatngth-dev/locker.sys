@@ -1,0 +1,7 @@
+# Surface: WebOffice
+
+Web office endpoint slices.
+
+Status: Proposed scaffold.
+
+Rules: this project references module `.Contracts` projects only. It holds zero direct table access, zero controller or broker calls, and zero provider SDK calls. Route groups map onto the API host.
