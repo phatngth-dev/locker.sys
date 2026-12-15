@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LockSys device command payload",
+  "description": "Command payload published on the command leaf of the canonical MQTT topic tree. Status: Proposed.",
+  "type": "object",
+  "required": [
+    "commandId",
+    "commandType",
+    "idempotencyKey",
+    "correlationId",
+    "tenantId",
+    "facilityId",
+    "lockerId",
+    "issuedAt",
+    "expiresAt",
+    "schemaVersion"
+  ],
+  "properties": {
+    "commandId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier per issuance. Retries reuse the same identifier; controllers dedup on it."
+    },
+    "commandType": {
+      "type": "string",
+      "pattern": "^CMD-[0-9]{2}$",
+      "description": "Command catalog identifier such as CMD-01."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One key per business intent."
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Business attempt correlation identifier."
+    },
+    "tenantId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier. Matches the tenantId topic segment."
+    },
+    "facilityId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Facility identifier. Matches the facilityId topic segment."
+    },
+    "lockerId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Locker identifier. Matches the lockerId topic segment."
+    },
+    "compartmentId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Compartment identifier for compartment-scoped commands."
+    },
+    "aggregate": {
+      "type": "object",
+      "required": [
+        "aggregateType",
+        "aggregateId",
+        "aggregateVersion"
+      ],
+      "properties": {
+        "aggregateType": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Subject aggregate type."
+        },
+        "aggregateId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Subject aggregate identifier."
+        },
+        "aggregateVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Monotonic aggregate version at append time."
+        }
+      },
+      "additionalProperties": true,
+      "description": "Subject aggregate identity and version."
+    },
+    "actorId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Named actor or system issuer."
+    },
+    "issuerRole": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Issuer role or system role."
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Platform issue time in UTC ISO 8601 with Z suffix."
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Command expiry time on the platform clock."
+    },
+    "params": {
+      "type": "object",
+      "description": "Optional open object for command-class parameters fixed per device profile."
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Payload schema version. Additive changes keep one version; breaking changes bump it."
+    }
+  },
+  "additionalProperties": true
+}

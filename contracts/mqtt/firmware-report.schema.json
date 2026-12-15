@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LockSys firmware report payload",
+  "description": "Firmware report payload published on the telemetry leaf of the canonical MQTT topic tree. Status: Proposed.",
+  "type": "object",
+  "required": [
+    "tenantId",
+    "facilityId",
+    "lockerId",
+    "firmwareVersion",
+    "schemaVersion"
+  ],
+  "properties": {
+    "tenantId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier. Matches the tenantId topic segment."
+    },
+    "facilityId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Facility identifier. Matches the facilityId topic segment."
+    },
+    "lockerId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Locker identifier. Matches the lockerId topic segment."
+    },
+    "firmwareVersion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reported firmware version string. Carries zero compatibility claim."
+    },
+    "controllerRevision": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Controller hardware or board revision where the profile provides one."
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Manufacturer value where the profile provides one."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Model value where the profile provides one."
+    },
+    "deviceTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Device time where the model reports time. Unknown per model."
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Payload schema version. Additive changes keep one version; breaking changes bump it."
+    }
+  },
+  "additionalProperties": true
+}

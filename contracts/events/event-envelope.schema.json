@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Proposed: LockSys event envelope schema (EVT-CAT). Envelope fields and evolution rules carry Proposed status pending contract approval. Per-event payload fields stay open in this schema; per-type payload schemas carry Proposed status in follow-up work.",
+  "title": "LockSys event envelope",
+  "description": "Shared envelope for EVT-01 to EVT-12 and EVT-013 to EVT-018 events. Status: Proposed.",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "tenantId",
+    "aggregate",
+    "occurredAt",
+    "recordedAt",
+    "correlationId",
+    "schemaVersion",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One unique ID per event append. The producer generates the ID once and reuses the ID across retries and redelivery of the same fact. A new fact receives a new ID."
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "EVT-01",
+        "EVT-02",
+        "EVT-03",
+        "EVT-04",
+        "EVT-05",
+        "EVT-06",
+        "EVT-07",
+        "EVT-08",
+        "EVT-09",
+        "EVT-10",
+        "EVT-11",
+        "EVT-12",
+        "EVT-013",
+        "EVT-014",
+        "EVT-015",
+        "EVT-016",
+        "EVT-017",
+        "EVT-018"
+      ],
+      "description": "Catalog identifier of the event row in EVT-CAT. The catalog closes the identifier set at EVT-01 to EVT-12 and EVT-013 to EVT-018 pending a minted follow-up row and a schema revision."
+    },
+    "tenantId": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Tenant scope of the event. Tenant-scoped events carry the tenant identifier string. Platform-scope events carry null; EVT-018 pricing catalogue events carry null under the platform-scope rule."
+    },
+    "aggregate": {
+      "type": "object",
+      "required": ["aggregateType", "aggregateId", "aggregateVersion"],
+      "properties": {
+        "aggregateType": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Aggregate type name for the subject aggregate of the event."
+        },
+        "aggregateId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier of the subject aggregate instance."
+        },
+        "aggregateVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Monotonic version of the subject aggregate at append time. Ordering scope covers one aggregate through this version plus platform commit order."
+        }
+      },
+      "additionalProperties": true,
+      "description": "Subject aggregate identity and version. Consumers order events inside one aggregate through aggregateVersion and platform commit order."
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fact occurrence time at the producer. Device events carry device time where the model reports time. Platform events carry platform commit time. UTC ISO 8601 form with Z suffix."
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Platform receipt or commit time under the platform clock. Expiry, freshness, and ordering decisions read recordedAt and commit order. UTC ISO 8601 form with Z suffix."
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One ID per business attempt. The ID joins the authorization record, command, ack, sensor evidence set, and completion or divergence record. A human reissue after timeout receives a new correlation ID."
+    },
+    "causationId": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Identifier of the command or event that caused this event. Chain-root events omit the member or carry null."
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Payload schema version per event type. Additive payload changes hold one version. Breaking payload changes bump the version under the EVT-CAT evolution rules."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-type business fields. Payload stays open in this envelope schema. Consumers ignore unknown payload fields inside one schemaVersion."
+    }
+  },
+  "additionalProperties": true
+}

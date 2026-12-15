@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LockSys retained status payload",
+  "description": "Retained connectivity and firmware summary published on the state leaf of the canonical MQTT topic tree. This is the only retained family. Status: Proposed.",
+  "type": "object",
+  "required": [
+    "tenantId",
+    "facilityId",
+    "lockerId",
+    "state",
+    "publishedAt",
+    "schemaVersion"
+  ],
+  "properties": {
+    "tenantId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier. Matches the tenantId topic segment."
+    },
+    "facilityId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Facility identifier. Matches the facilityId topic segment."
+    },
+    "lockerId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Locker identifier. Matches the lockerId topic segment."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "online",
+        "offline"
+      ],
+      "description": "Last published connectivity state."
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Device or Last Will publish time."
+    },
+    "firmwareVersion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Current firmware version where reported."
+    },
+    "willReason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Last Will reason where the status was published by the broker Last Will."
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Payload schema version. Additive changes keep one version; breaking changes bump it."
+    }
+  },
+  "additionalProperties": true
+}

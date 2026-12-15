@@ -1,0 +1,2414 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LockSys Partner API",
+    "version": "1.0.0-proposed",
+    "description": "PROPOSED - NOT IMPLEMENTED. No live LockSys API exists at the baseline commit for this document. Readers treat each operation, schema, scope name, and status value in this file as a proposal for build and contract test planning. The file claims zero implementation evidence and zero test evidence. Conventions: OpenAPI 3.1, RFC 9457 problem details with content type application/problem+json, cursor pagination, an Idempotency-Key header on each mutating operation, and tenant in path /tenants/{tenantId}/... compared with the token claim (GL-14, IFR-003). The server base supplies the /api/v1 prefix. Field names follow the data dictionary (DATA-DICT) in LockSys terms.",
+    "x-contract-status": "proposed-not-implemented"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.invalid/api/v1",
+      "description": "Placeholder host with the /api/v1 prefix (GL-03, IFR-001). Proposed. No live server exists at this address."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Tenants",
+      "description": "Platform tenant administration. Proposed."
+    },
+    {
+      "name": "Facilities",
+      "description": "Facility reads. Proposed."
+    },
+    {
+      "name": "Lockers",
+      "description": "Locker reads. Proposed."
+    },
+    {
+      "name": "Assignments",
+      "description": "Assignment create and release. Proposed."
+    },
+    {
+      "name": "Credentials",
+      "description": "Credential reads and revocation. Proposed."
+    },
+    {
+      "name": "Audit",
+      "description": "Audit event reads. Proposed."
+    },
+    {
+      "name": "Devices",
+      "description": "Device enrolment. Proposed."
+    },
+    {
+      "name": "System",
+      "description": "Health. Proposed."
+    }
+  ],
+  "security": [
+    {
+      "oauth2ClientCredentials": [
+        "integrator.read"
+      ]
+    }
+  ],
+  "paths": {
+    "/tenants": {
+      "get": {
+        "tags": [
+          "Tenants"
+        ],
+        "summary": "List tenants (platform scope)",
+        "description": "List tenants under a platform scope. Proposed. No live LockSys API implements this operation. Tenant-scoped calls carry the tenant in the path (GL-14); this platform call names the managed tenant set.",
+        "operationId": "listTenants",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Sort"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Filter by tenant status value. Enum values stay Proposed pending the tenant state model.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns a data array and a paging envelope.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "paging"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Tenant"
+                      }
+                    },
+                    "paging": {
+                      "$ref": "#/components/schemas/PageInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tenants"
+        ],
+        "summary": "Create a tenant (platform scope)",
+        "description": "Create one tenant. Proposed. No live LockSys API implements this operation. A platform scope is required. The platform writes an audit record for the mutation. The client sends zero tenant identifier for the new tenant; the platform assigns the identifier.",
+        "operationId": "createTenant",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TenantCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The platform returns the new tenant.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tenant"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict. Applies to an idempotency key reused with a different body and to a state conflict on the named resource.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tenants/{id}": {
+      "get": {
+        "tags": [
+          "Tenants"
+        ],
+        "summary": "Get one tenant by identifier (platform scope)",
+        "description": "Return one tenant under a platform scope. Proposed. No live LockSys API implements this operation. An unknown identifier returns the not_found problem.",
+        "operationId": "getTenant",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opaque tenant identifier. The client treats the value as opaque.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns the tenant.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tenant"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The named resource does not exist in the caller tenant scope. A foreign tenant identifier returns the same problem.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tenants/{tenantId}/facilities": {
+      "get": {
+        "tags": [
+          "Facilities"
+        ],
+        "summary": "List facilities in the caller tenant",
+        "description": "List facilities for the path tenant. Proposed. No live LockSys API implements this operation. Path tenantId must match the token tenant claim (GL-14).",
+        "operationId": "listFacilities",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Sort"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Filter by facility status value. Enum values stay Proposed.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns a data array and a paging envelope.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "paging"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Facility"
+                      }
+                    },
+                    "paging": {
+                      "$ref": "#/components/schemas/PageInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/lockers": {
+      "get": {
+        "tags": [
+          "Lockers"
+        ],
+        "summary": "List lockers in the caller tenant",
+        "description": "List locker compartments for the path tenant. Proposed. No live LockSys API implements this operation. Path tenantId must match the token tenant claim (GL-14).",
+        "operationId": "listLockers",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Sort"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Filter by locker state value. Enum values stay Proposed.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceId",
+            "in": "query",
+            "required": false,
+            "description": "Filter by the bound device identifier.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns a data array and a paging envelope.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "paging"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Locker"
+                      }
+                    },
+                    "paging": {
+                      "$ref": "#/components/schemas/PageInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/lockers/{id}": {
+      "get": {
+        "tags": [
+          "Lockers"
+        ],
+        "summary": "Get one locker by identifier",
+        "description": "Return one locker in the caller tenant scope. Proposed. No live LockSys API implements this operation. An identifier from a foreign tenant returns the not_found problem.",
+        "operationId": "getLocker",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opaque locker identifier. The client treats the value as opaque.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns the locker.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Locker"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The named resource does not exist in the caller tenant scope. A foreign tenant identifier returns the same problem.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/assignments": {
+      "post": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Create an assignment",
+        "description": "Create one assignment for a locker in the caller tenant. Proposed. No live LockSys API implements this operation. The platform enforces one active assignment per locker and returns a conflict problem for an occupied locker. The platform writes an audit record for the mutation.",
+        "operationId": "createAssignment",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The platform returns the new assignment.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict. Applies to an idempotency key reused with a different body and to a state conflict on the named resource.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/assignments/{id}/release": {
+      "post": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Release an assignment",
+        "description": "Release one active assignment in the caller tenant. Proposed. No live LockSys API implements this operation. The platform writes an audit record for the mutation. A second release for a closed assignment returns a conflict problem.",
+        "operationId": "releaseAssignment",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opaque assignment identifier. The client treats the value as opaque.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentReleaseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns the released assignment.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The named resource does not exist in the caller tenant scope. A foreign tenant identifier returns the same problem.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict. Applies to an idempotency key reused with a different body and to a state conflict on the named resource.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/credentials": {
+      "get": {
+        "tags": [
+          "Credentials"
+        ],
+        "summary": "List credentials in the caller tenant",
+        "description": "List credentials for the path tenant. Proposed. No live LockSys API implements this operation. The platform returns zero credential material in each record: zero secret hashes, zero raw PIN or QR payload values, and zero biometric template references.",
+        "operationId": "listCredentials",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Sort"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Filter by credential status value. Enum values stay Proposed.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "credentialType",
+            "in": "query",
+            "required": false,
+            "description": "Filter by credential type value.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns a data array and a paging envelope.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "paging"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Credential"
+                      }
+                    },
+                    "paging": {
+                      "$ref": "#/components/schemas/PageInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/credentials/{id}/revoke": {
+      "post": {
+        "tags": [
+          "Credentials"
+        ],
+        "summary": "Revoke a credential",
+        "description": "Revoke one credential in the caller tenant. Proposed. No live LockSys API implements this operation. Revocation carries zero reactivation path. The platform writes an audit record for the mutation. A second revoke returns a conflict problem.",
+        "operationId": "revokeCredential",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opaque credential identifier. The client treats the value as opaque.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialRevokeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns the revoked credential.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The named resource does not exist in the caller tenant scope. A foreign tenant identifier returns the same problem.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict. Applies to an idempotency key reused with a different body and to a state conflict on the named resource.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/audit-events": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "summary": "List audit events in the caller tenant",
+        "description": "List audit events for the path tenant. Proposed. No live LockSys API implements this operation. The platform returns zero secret values in audit records.",
+        "operationId": "listAuditEvents",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Sort"
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "description": "Filter by audit action label.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityType",
+            "in": "query",
+            "required": false,
+            "description": "Filter by subject type label.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "in": "query",
+            "required": false,
+            "description": "Filter by subject identifier.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns a data array and a paging envelope.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "paging"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AuditEvent"
+                      }
+                    },
+                    "paging": {
+                      "$ref": "#/components/schemas/PageInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/tenants/{tenantId}/devices": {
+      "post": {
+        "tags": [
+          "Devices"
+        ],
+        "summary": "Register a device",
+        "description": "Register one controller device record. Proposed. No live LockSys API implements this operation. Steady state device traffic runs over the device gateway protocol, not this REST call. The platform writes an audit record for the mutation and returns zero device credential material.",
+        "operationId": "createDevice",
+        "security": [
+          {
+            "oauth2ClientCredentials": [
+              "integrator.write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The platform returns the new device record.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Proposed request allowance for the client class. Numeric value Unknown.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Proposed remaining allowance in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Proposed window reset time in UTC ISO 8601 form.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Device"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. The problem carries errorCode validation_failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks a valid signature or expiry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the required scope or role, or the tenant claim mismatches the request scope.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict. Applies to an idempotency key reused with a different body and to a state conflict on the named resource.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "tenantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Tenant identifier in the path. Gateway compares it with the token tenant claim before handlers run (GL-14, IFR-003)."
+        }
+      ]
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get service health",
+        "description": "Return a liveness status with zero authentication and zero tenant data. Proposed. No live LockSys API implements this operation.",
+        "operationId": "getHealth",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success. The platform returns a health status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthStatus"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. The client honours the Retry-After header value.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the client may retry. Proposed.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "oauth2ClientCredentials": {
+        "type": "oauth2",
+        "description": "Proposed partner authentication. The integrator uses a client credentials grant. Tenant scope comes from token claims granted at application registration. Scope names in this scheme stay Proposed pending registration records.",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://api.example.invalid/oauth/token",
+            "scopes": {
+              "integrator.read": "Proposed read scope for partner reads.",
+              "integrator.write": "Proposed write scope for partner mutations."
+            }
+          }
+        }
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Proposed bearer token alternative for a partner client that holds a token from a user session or a service account session. Token lifetimes stay Unknown."
+      }
+    },
+    "parameters": {
+      "Cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor from the paging envelope of the prior response. The client sends zero cursor for the first page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Maximum records per page. Proposed ceiling 500. A larger value returns a validation failure problem.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "Sort": {
+        "name": "sort",
+        "in": "query",
+        "required": false,
+        "description": "Sort field with a - prefix for descending order. Unknown sort fields return a validation failure problem.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "description": "Client generated key for one mutating intent, scoped to tenant, subject, and endpoint. A repeated key with an identical body replays the stored response with zero state change. A repeated key with a different body returns a conflict problem. Retention window Unknown.",
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "description": "RFC 9457 problem details. Proposed.",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "Problem type identifier. Clients branch on the type suffix."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short human-readable problem summary."
+          },
+          "status": {
+            "type": "integer",
+            "description": "HTTP status code for the problem."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable detail for this occurrence."
+          },
+          "instance": {
+            "type": "string",
+            "description": "Path for this occurrence. Format stays Proposed."
+          },
+          "traceId": {
+            "type": "string",
+            "description": "Extension member. Trace identifier for the request."
+          },
+          "tenantId": {
+            "type": "string",
+            "description": "Extension member. Tenant identifier in the token claim scope where a tenant scope applies."
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "Extension member. Closed version 1 code list stays Proposed. Clients fall back to the HTTP status for an unknown code.",
+            "enum": [
+              "validation_failed",
+              "authentication_failed",
+              "tenant_mismatch",
+              "not_found",
+              "forbidden",
+              "precondition_failed",
+              "idempotency_conflict",
+              "locker_unavailable",
+              "rate_limited",
+              "device_offline",
+              "device_timeout"
+            ]
+          }
+        }
+      },
+      "PageInfo": {
+        "type": "object",
+        "description": "Cursor pagination envelope. Proposed.",
+        "required": [
+          "nextCursor",
+          "hasMore",
+          "limit"
+        ],
+        "properties": {
+          "nextCursor": {
+            "type": "string",
+            "description": "Opaque cursor for the next page. Clients follow the value until hasMore equals false."
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "True where a further page exists."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Page size applied to the response."
+          }
+        }
+      },
+      "Tenant": {
+        "type": "object",
+        "description": "Tenant record. Field names follow the data dictionary entry for tenant, in words: slug, name, status, plan reference.",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque tenant identifier."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Platform-wide unique tenant slug."
+          },
+          "name": {
+            "type": "string",
+            "description": "Tenant display name."
+          },
+          "status": {
+            "type": "string",
+            "description": "Tenant status value. Enum values stay Proposed."
+          },
+          "planId": {
+            "type": "string",
+            "description": "Versioned plan reference where a plan applies."
+          }
+        }
+      },
+      "TenantCreateRequest": {
+        "type": "object",
+        "description": "Create tenant request. Proposed.",
+        "required": [
+          "slug",
+          "name"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Platform-wide unique tenant slug."
+          },
+          "name": {
+            "type": "string",
+            "description": "Tenant display name."
+          },
+          "planId": {
+            "type": "string",
+            "description": "Versioned plan reference where a plan applies."
+          }
+        }
+      },
+      "Facility": {
+        "type": "object",
+        "description": "Facility record. Field names follow the data dictionary entry for facility, in words: name, address text, status.",
+        "required": [
+          "id",
+          "tenantId",
+          "name",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque facility identifier."
+          },
+          "tenantId": {
+            "type": "string",
+            "description": "Owning tenant identifier from the token claim scope."
+          },
+          "name": {
+            "type": "string",
+            "description": "Facility name."
+          },
+          "addressText": {
+            "type": "string",
+            "description": "Site address text where recorded."
+          },
+          "status": {
+            "type": "string",
+            "description": "Facility status value. Enum values stay Proposed."
+          }
+        }
+      },
+      "Locker": {
+        "type": "object",
+        "description": "Locker compartment record. Field names follow the data dictionary entry for compartment, in words: bank reference, unit number, size class, security level, state, device reference.",
+        "required": [
+          "id",
+          "tenantId",
+          "bankId",
+          "unitNumber",
+          "sizeClass",
+          "securityLevel",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque locker identifier."
+          },
+          "tenantId": {
+            "type": "string",
+            "description": "Owning tenant identifier."
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Parent locker bank identifier."
+          },
+          "unitNumber": {
+            "type": "string",
+            "description": "Unit number within the parent bank."
+          },
+          "sizeClass": {
+            "type": "string",
+            "description": "Size class eligibility value."
+          },
+          "securityLevel": {
+            "type": "string",
+            "description": "Security level eligibility value."
+          },
+          "state": {
+            "type": "string",
+            "description": "Locker state value. Enum values stay Proposed."
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "Bound device identifier where a device serves the locker."
+          },
+          "accessibilityFlag": {
+            "type": "boolean",
+            "description": "Accessibility flag where recorded."
+          },
+          "chargingCapable": {
+            "type": "boolean",
+            "description": "Charging capability flag where recorded."
+          }
+        }
+      },
+      "Assignment": {
+        "type": "object",
+        "description": "Assignment record. Field names follow the data dictionary entry for assignment, in words: compartment reference, holder type and reference, mode, status, window and hold timestamps.",
+        "required": [
+          "id",
+          "tenantId",
+          "compartmentId",
+          "holderType",
+          "holderRef",
+          "mode",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque assignment identifier."
+          },
+          "tenantId": {
+            "type": "string",
+            "description": "Owning tenant identifier."
+          },
+          "compartmentId": {
+            "type": "string",
+            "description": "Assigned locker identifier."
+          },
+          "holderType": {
+            "type": "string",
+            "description": "Holder class label."
+          },
+          "holderRef": {
+            "type": "string",
+            "description": "Holder reference in tenant scope."
+          },
+          "mode": {
+            "type": "string",
+            "description": "Assignment mode value. Enum values stay Proposed."
+          },
+          "status": {
+            "type": "string",
+            "description": "Assignment status value. Enum values stay Proposed."
+          },
+          "windowStart": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Term window start where the mode carries a window."
+          },
+          "windowEnd": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Term window end where the mode carries a window."
+          },
+          "holdUntil": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Hold expiry where a hold applies."
+          }
+        }
+      },
+      "AssignmentCreateRequest": {
+        "type": "object",
+        "description": "Create assignment request. Proposed.",
+        "required": [
+          "compartmentId",
+          "holderType",
+          "holderRef",
+          "mode"
+        ],
+        "properties": {
+          "compartmentId": {
+            "type": "string",
+            "description": "Locker identifier in the caller tenant."
+          },
+          "holderType": {
+            "type": "string",
+            "description": "Holder class label."
+          },
+          "holderRef": {
+            "type": "string",
+            "description": "Holder reference in tenant scope."
+          },
+          "mode": {
+            "type": "string",
+            "description": "Assignment mode value. Enum values stay Proposed."
+          },
+          "windowStart": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Term window start in UTC ISO 8601 form with a Z suffix."
+          },
+          "windowEnd": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Term window end in UTC ISO 8601 form with a Z suffix."
+          },
+          "holdUntil": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Hold expiry in UTC ISO 8601 form with a Z suffix."
+          }
+        }
+      },
+      "AssignmentReleaseRequest": {
+        "type": "object",
+        "description": "Release assignment request. Proposed.",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Release reason label where the caller records one."
+          }
+        }
+      },
+      "Credential": {
+        "type": "object",
+        "description": "Credential record with zero credential material. Field names follow the data dictionary entry for credential, in words: holder type and reference, credential type, expiry or use limit, status, issuing member. Secret hashes and template references stay out of this schema.",
+        "required": [
+          "id",
+          "tenantId",
+          "holderType",
+          "holderRef",
+          "credentialType",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque credential identifier."
+          },
+          "tenantId": {
+            "type": "string",
+            "description": "Owning tenant identifier."
+          },
+          "holderType": {
+            "type": "string",
+            "description": "Holder class label."
+          },
+          "holderRef": {
+            "type": "string",
+            "description": "Holder reference in tenant scope."
+          },
+          "credentialType": {
+            "type": "string",
+            "description": "Credential type value. Enum values stay Proposed."
+          },
+          "status": {
+            "type": "string",
+            "description": "Credential status value. Enum values stay Proposed."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Access expiry where an expiry applies."
+          },
+          "useLimit": {
+            "type": "integer",
+            "description": "Use limit where a limit applies."
+          },
+          "issuedBy": {
+            "type": "string",
+            "description": "Issuing tenant member identifier."
+          },
+          "compartmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Locker identifiers in the credential scope."
+          }
+        }
+      },
+      "CredentialRevokeRequest": {
+        "type": "object",
+        "description": "Revoke credential request. Proposed.",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Revocation reason label where the caller records one."
+          }
+        }
+      },
+      "AuditEvent": {
+        "type": "object",
+        "description": "Audit event record. Field names follow the data dictionary entry for audit event, in words: actor type and reference, action, entity type and identifier, correlation identifier, occurred timestamp. Snapshot payloads stay out of this schema.",
+        "required": [
+          "id",
+          "tenantId",
+          "actorType",
+          "action",
+          "entityType",
+          "entityId",
+          "occurredAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque audit event identifier."
+          },
+          "tenantId": {
+            "type": "string",
+            "description": "Owning tenant identifier."
+          },
+          "actorType": {
+            "type": "string",
+            "description": "Actor class label."
+          },
+          "actorRef": {
+            "type": "string",
+            "description": "Actor reference in tenant scope. Absent for system actions."
+          },
+          "action": {
+            "type": "string",
+            "description": "Action label."
+          },
+          "entityType": {
+            "type": "string",
+            "description": "Subject type label."
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Subject identifier."
+          },
+          "correlationId": {
+            "type": "string",
+            "description": "Mutation correlation identifier."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Action timestamp in UTC ISO 8601 form."
+          }
+        }
+      },
+      "Device": {
+        "type": "object",
+        "description": "Device record with zero credential material. Field names follow the data dictionary entry for device, in words: device code, device role, manufacturer, model, firmware version, protocol version, status. The device credential hash stays out of this schema.",
+        "required": [
+          "id",
+          "deviceCode",
+          "deviceRole",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque device identifier."
+          },
+          "tenantId": {
+            "type": "string",
+            "description": "Owning tenant identifier after binding. Absent before binding."
+          },
+          "deviceCode": {
+            "type": "string",
+            "description": "Platform-wide unique device code."
+          },
+          "deviceRole": {
+            "type": "string",
+            "description": "Device role value such as controller, gateway, or reader. Enum values stay Proposed."
+          },
+          "manufacturer": {
+            "type": "string",
+            "description": "Manufacturer label where recorded."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model label where recorded."
+          },
+          "firmwareVersion": {
+            "type": "string",
+            "description": "Firmware version where recorded."
+          },
+          "protocolVersion": {
+            "type": "string",
+            "description": "Protocol version where recorded."
+          },
+          "status": {
+            "type": "string",
+            "description": "Device status value. Enum values stay Proposed."
+          }
+        }
+      },
+      "DeviceCreateRequest": {
+        "type": "object",
+        "description": "Register device request. Proposed.",
+        "required": [
+          "deviceCode",
+          "deviceRole"
+        ],
+        "properties": {
+          "deviceCode": {
+            "type": "string",
+            "description": "Platform-wide unique device code."
+          },
+          "deviceRole": {
+            "type": "string",
+            "description": "Device role value. Enum values stay Proposed."
+          },
+          "facilityId": {
+            "type": "string",
+            "description": "Facility identifier for the enrolment scope where the caller names one."
+          },
+          "manufacturer": {
+            "type": "string",
+            "description": "Manufacturer label."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model label."
+          },
+          "firmwareVersion": {
+            "type": "string",
+            "description": "Firmware version."
+          },
+          "protocolVersion": {
+            "type": "string",
+            "description": "Protocol version."
+          }
+        }
+      },
+      "HealthStatus": {
+        "type": "object",
+        "description": "Health status response. Proposed.",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ],
+            "description": "Liveness value."
+          },
+          "version": {
+            "type": "string",
+            "description": "Service version string where the platform publishes one."
+          }
+        }
+      }
+    }
+  }
+}
