@@ -31,7 +31,7 @@ bash scripts/verify.sh
 
 Local runtime commands land with the first vertical slice. The planned flow is `dotnet run --project src/AppHost/LockSys.AppHost` for the simulated estate, with the Docker Compose fallback under `deploy/compose/`. The kiosk builds separately with `dotnet build apps/kiosk/Kiosk.csproj -f net10.0-desktop`.
 
-With the task runner: `just build`, `just test`, `just cli`, `just kiosk`, `just web-build`, `just verify`. Frontend workspace: `pnpm install`, then `pnpm --filter @locksys/office-web build`.
+With the task runner (`make [action]-[target]`, bottom-up by block; run `make help`): `make build`, `make build-modules`, `make test-arch`, `make run-cli`, `make build-kiosk`, `make build-web`, `make verify`. Frontend workspace: `pnpm install`, then `pnpm --filter @locksys/office-web build`.
 
 ## Architecture rules
 

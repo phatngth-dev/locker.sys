@@ -14,8 +14,8 @@ pnpm --filter @locksys/office-web dev
 pnpm --filter @locksys/office-web build
 pnpm --filter @locksys/office-web test
 pnpm --filter @locksys/office-web e2e
-just web-build
-just web-test
+make build-web
+make test-web
 ```
 
 ## Surface rules

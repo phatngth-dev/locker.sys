@@ -11,7 +11,7 @@ Status: Proposed scaffold. The repository builds and its scaffold tests pass; pr
 | pnpm | 12.23.0 | Frontend workspace installs (`pnpm-lock.yaml` at repo root) |
 | Docker with Compose | Current | Local PostgreSQL, Redis, RabbitMQ, Mosquitto, MinIO fallback |
 | Go | Current | Repository checks in `scripts/checks/` used by the verify gate |
-| just (optional) | 1.59+ | Task runner (`Justfile`); every recipe wraps a plain command below |
+| GNU Make | 4.4+ | Task runner (`Makefile` + per-block files in `make/`); every target wraps a plain command below. Run `make help` for the full reference |
 
 ## Branch setup
 
@@ -28,24 +28,33 @@ dotnet test tests/Contract.Tests/Contract.Tests.csproj
 dotnet run --project cli/LockSys.Cli -- --version   # prints: lockerhub 0.0.0-scaffold
 ```
 
-## Task runner (just)
+## Task runner (GNU Make, modular by block)
 
-The `Justfile` at the repository root sequences the same commands; complex logic lives in Go programs under `scripts/` and is called through recipes, never reimplemented in shell.
+Invocation shape: `make [action]-[target]` (for example `make build-modules`). The root `Makefile` includes per-block files from `make/` — `buildingblocks.mk`, `modules.mk`, `surfaces.mk`, `hosts.mk`, `cli.mk`, `tools.mk`, `frontend.mk`, `tests.mk`, `infra.mk`, `checks.mk` — and defines the aggregate targets (`build`, `restore`, `test`, `check`, `run`, `clean`, `verify`, `help`). Run `make help` for the detailed reference. Complex logic lives in Go programs under `scripts/`; Make only sequences the underlying dotnet/pnpm/docker/go commands.
+
+Blocks build **bottom-up** through prerequisites: buildingblocks -> modules -> surfaces -> hosts -> cli/tools -> kiosk/web. Naming a mid-stack target builds its prerequisites first (`make build-modules` builds the bb block, then modules; `make build` builds every block in order). Clean targets affect only the named block (`make clean` cleans everything; `make clean-infra` stops the Compose stack).
+
+| Action prefix | Targets | Example |
+|---|---|---|
+| `build-` / `restore-` | `bb`, `modules`, `surfaces`, `hosts`, `apphost`, `cli`, `tools`, `kiosk`, `web` (bare `make build` = all blocks) | `make build-surfaces` |
+| `test-` | `arch`, `unit`, `contract`, `integration`, `e2e`, `web`, `solution` (bare `make test` = solution + web) | `make test-contract` |
+| `run-` | `cli` (smoke), `kiosk`, `web` (dev server), `apphost`, `api`, `simulator`, `infra` | `make run-cli` |
+| `clean-` | Same block targets, named block only | `make clean-web` |
+| `check-` | `json`, `links`, `artifacts`, `paths`, `docs`, `contracts`, `arch`, `all` (Go programs) | `make check-docs` |
+| `infra-` | `up`, `down`, `ps` for the local Compose stack | `make infra-up` |
+| `verify` | Full gate via `scripts/verify.sh` (same as CI) | `make verify` |
 
 ```bash
-just --list
-just build
-just test
-just test-arch
-just test-contract
-just cli
-just kiosk
-just web-install
-just web-build
-just web-test
-just checks all
-just verify
-just clean
+make help
+make build
+make build-bb
+make build-modules
+make test-arch
+make test
+make run-cli
+make check-all
+make verify
+make clean-modules
 ```
 
 ## Frontend workspace (pnpm + Angular)
@@ -89,7 +98,7 @@ Compose credentials are local-development values only; never reuse them outside 
 
 ```bash
 bash scripts/verify.sh
-just verify
+make verify
 ```
 
 The gate builds the solution, runs all .NET tests, then runs the Go repository checks: JSON validity under `contracts/` and the frontend workspace, Markdown relative-link resolution, tracked-artifact hygiene, and an absolute workstation path scan. Expected final line: `Verify: PASS`.

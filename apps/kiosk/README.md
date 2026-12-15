@@ -15,7 +15,8 @@ Status: Proposed scaffold. No business feature is implemented. The desktop targe
 ```bash
 dotnet build apps/kiosk/Kiosk.csproj -f net10.0-desktop
 dotnet run --project apps/kiosk/Kiosk.csproj -f net10.0-desktop
-just kiosk
+make build-kiosk
+make run-kiosk
 ```
 
 ## Structure

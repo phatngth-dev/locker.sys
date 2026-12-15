@@ -1,8 +1,8 @@
 // Repository hygiene checks for LockSys.
 //
-// This Go program replaces ad-hoc Python/shell one-liners in the
+// This Go program replaces ad-hoc shell one-liners in the
 // verification gate. It is invoked by scripts/verify.sh and by the
-// `checks` recipe in the Justfile:
+// check-* targets in the Makefile (make/checks.mk):
 //
 //	go run scripts/checks/main.go [json|links|artifacts|absolute-paths|all]
 package main

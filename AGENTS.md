@@ -10,8 +10,8 @@ LockSys implementation repository. The documentation source of truth lives in th
 - Contract tests only: `dotnet test tests/Contract.Tests/Contract.Tests.csproj`
 - Verification gate: `bash scripts/verify.sh`
 - CLI smoke: `dotnet run --project cli/LockSys.Cli -- --version`
-- Task runner: `just --list` (Justfile at repo root); `just build`, `just test`, `just verify`
-- Repository checks (complex logic): `go run scripts/checks/main.go all` — Go programs under `scripts/`, invoked from the Justfile or `scripts/verify.sh`. No Python scripts.
+- Task runner: `make [action]-[target]` — root `Makefile` includes per-block files in `make/*.mk`; blocks build bottom-up via prerequisites (bb -> modules -> surfaces -> hosts -> cli/tools -> kiosk/web). Run `make help` for the full reference. Examples: `make build-modules`, `make test-arch`, `make run-cli`, `make verify`
+- Repository checks (complex logic): `go run scripts/checks/main.go all` — Go programs under `scripts/`, invoked from the Makefile (`make/checks.mk`) or `scripts/verify.sh`. No Python scripts.
 
 ## Structure rules
 

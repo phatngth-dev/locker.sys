@@ -295,6 +295,8 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 dist/
+.angular/
+aspire.config.json
 
 # Visual Studio 6 build log
 *.plg

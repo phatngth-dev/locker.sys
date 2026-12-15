@@ -48,8 +48,8 @@ Frontend unit tests run with Vitest through the Angular unit-test builder (`apps
 dotnet test LockerSys.slnx --no-build
 dotnet test tests/Architecture.Tests/Architecture.Tests.csproj
 dotnet test tests/Contract.Tests/Contract.Tests.csproj
-just test-arch
-just test-contract
+make test-arch
+make test-contract
 pnpm --filter @locksys/office-web exec ng test --watch=false
 bash scripts/verify.sh
 ```
