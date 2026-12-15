@@ -1,0 +1,87 @@
+<Solution>
+  <Folder Name="/cli/">
+    <Project Path="cli/LockSys.Cli.Application/LockSys.Cli.Application.csproj" />
+    <Project Path="cli/LockSys.Cli/LockSys.Cli.csproj" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/AppHost/">
+    <Project Path="src/AppHost/LockSys.AppHost/LockSys.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/LockSys.BuildingBlocks.Contracts/LockSys.BuildingBlocks.Contracts.csproj" />
+    <Project Path="src/BuildingBlocks/LockSys.BuildingBlocks.Identity/LockSys.BuildingBlocks.Identity.csproj" />
+    <Project Path="src/BuildingBlocks/LockSys.BuildingBlocks.Messaging/LockSys.BuildingBlocks.Messaging.csproj" />
+    <Project Path="src/BuildingBlocks/LockSys.BuildingBlocks.Persistence/LockSys.BuildingBlocks.Persistence.csproj" />
+    <Project Path="src/BuildingBlocks/LockSys.BuildingBlocks.Tenancy/LockSys.BuildingBlocks.Tenancy.csproj" />
+    <Project Path="src/BuildingBlocks/LockSys.BuildingBlocks.Testing/LockSys.BuildingBlocks.Testing.csproj" />
+  </Folder>
+  <Folder Name="/src/Hosts/">
+    <Project Path="src/Hosts/LockSys.Api/LockSys.Api.csproj" />
+    <Project Path="src/Hosts/LockSys.Migrator/LockSys.Migrator.csproj" />
+    <Project Path="src/Hosts/LockSys.Worker/LockSys.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/LockSys.Modules.AccessCredentials.Contracts/LockSys.Modules.AccessCredentials.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.AccessCredentials.Device/LockSys.Modules.AccessCredentials.Device.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.AccessCredentials/LockSys.Modules.AccessCredentials.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.AssignmentEngine.Contracts/LockSys.Modules.AssignmentEngine.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.AssignmentEngine/LockSys.Modules.AssignmentEngine.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Billing.Contracts/LockSys.Modules.Billing.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Billing/LockSys.Modules.Billing.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Evidence.Contracts/LockSys.Modules.Evidence.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Evidence/LockSys.Modules.Evidence.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Facilities.Contracts/LockSys.Modules.Facilities.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Facilities.Device/LockSys.Modules.Facilities.Device.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Facilities/LockSys.Modules.Facilities.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.IdentityUsers.Contracts/LockSys.Modules.IdentityUsers.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.IdentityUsers/LockSys.Modules.IdentityUsers.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Integrations.Contracts/LockSys.Modules.Integrations.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Integrations/LockSys.Modules.Integrations.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.ItAssets.Contracts/LockSys.Modules.ItAssets.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.ItAssets/LockSys.Modules.ItAssets.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Keys.Contracts/LockSys.Modules.Keys.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Keys/LockSys.Modules.Keys.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Maintenance.Contracts/LockSys.Modules.Maintenance.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Maintenance/LockSys.Modules.Maintenance.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Notifications.Contracts/LockSys.Modules.Notifications.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Notifications/LockSys.Modules.Notifications.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Parcels.Contracts/LockSys.Modules.Parcels.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Parcels/LockSys.Modules.Parcels.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.PricingPlans.Contracts/LockSys.Modules.PricingPlans.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.PricingPlans/LockSys.Modules.PricingPlans.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Rentals.Contracts/LockSys.Modules.Rentals.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Rentals/LockSys.Modules.Rentals.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Tenants.Contracts/LockSys.Modules.Tenants.Contracts.csproj" />
+    <Project Path="src/Modules/LockSys.Modules.Tenants/LockSys.Modules.Tenants.csproj" />
+  </Folder>
+  <Folder Name="/src/ServiceDefaults/">
+    <Project Path="src/ServiceDefaults/LockSys.ServiceDefaults/LockSys.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Surfaces/">
+    <Project Path="src/Surfaces/LockSys.Surfaces.DeviceGateway/LockSys.Surfaces.DeviceGateway.csproj" />
+    <Project Path="src/Surfaces/LockSys.Surfaces.Kiosk/LockSys.Surfaces.Kiosk.csproj" />
+    <Project Path="src/Surfaces/LockSys.Surfaces.Mobile/LockSys.Surfaces.Mobile.csproj" />
+    <Project Path="src/Surfaces/LockSys.Surfaces.PartnerApi/LockSys.Surfaces.PartnerApi.csproj" />
+    <Project Path="src/Surfaces/LockSys.Surfaces.WebOffice/LockSys.Surfaces.WebOffice.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Architecture.Tests/Architecture.Tests.csproj" />
+    <Project Path="tests/Contract.Tests/Contract.Tests.csproj" />
+    <Project Path="tests/E2E.Tests/E2E.Tests.csproj" />
+    <Project Path="tests/Integration.Tests/Integration.Tests.csproj" />
+    <Project Path="tests/Unit.Tests/Unit.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/" />
+  <Folder Name="/tools/DbMigrator/">
+    <Project Path="tools/DbMigrator/LockSys.DbMigrator.csproj" />
+  </Folder>
+  <Folder Name="/tools/LockerSim.Control/">
+    <Project Path="tools/LockerSim.Control/LockSys.LockerSim.Control.csproj" />
+  </Folder>
+  <Folder Name="/tools/LockerSim/">
+    <Project Path="tools/LockerSim/LockSys.LockerSim.csproj" />
+  </Folder>
+  <Folder Name="/tools/Seed/">
+    <Project Path="tools/Seed/LockSys.Seed.csproj" />
+  </Folder>
+</Solution>

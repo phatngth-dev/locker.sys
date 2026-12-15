@@ -294,6 +294,7 @@ FakesAssemblies/
 # Node.js Tools for Visual Studio
 .ntvs_analysis.dat
 node_modules/
+dist/
 
 # Visual Studio 6 build log
 *.plg
@@ -488,5 +489,5 @@ $RECYCLE.BIN/
 
 # Agents artifacts(DO NOT CHANGES AND TRY TO COMMIT)
 docs/superpowers/*
-# Local superpowers specs and plans (never commit)
+# Local working documents (never commit)
 /docs/superpowers/
