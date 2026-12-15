@@ -1,0 +1,9 @@
+{
+  "name": "LockSys Backoffice",
+  "short_name": "LockSys",
+  "theme_color": "#1f2937",
+  "background_color": "#f8fafc",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./"
+}

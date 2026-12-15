@@ -1,0 +1,8 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/@fs/home/eltowa/Projects/phatngthdev/locker.sys/node_modules/.pnpm/@angular+compiler@22.3.3/node_modules/@angular/compiler/fesm2022/compiler.mjs");
+// angular:compiler-init:angular:compiler-init
+
+//# debugId=7e7a8ddf-ff5a-579b-9f0d-e310125d5ba6
+//# sourceMappingURL=init-compiler.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9ob21lL2VsdG93YS9Qcm9qZWN0cy9waGF0bmd0aGRldi9sb2NrZXIuc3lzL2FwcHMvb2ZmaWNlLXdlYi9pbml0LWNvbXBpbGVyLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvQGZzL2hvbWUvZWx0b3dhL1Byb2plY3RzL3BoYXRuZ3RoZGV2L2xvY2tlci5zeXMvbm9kZV9tb2R1bGVzLy5wbnBtL0Bhbmd1bGFyK2NvbXBpbGVyQDIyLjMuMy9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tcGlsZXIvZmVzbTIwMjIvY29tcGlsZXIubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA","names":[],"ignoreList":[],"sources":["angular:compiler-init:angular:compiler-init"],"sourcesContent":["import '@angular/compiler';"],"file":"/init-compiler.js"}

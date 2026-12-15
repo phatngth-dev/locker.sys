@@ -1,0 +1,19 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-desktop</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+    <!-- C# Markup fluent UI plus MVVM (CommunityToolkit.Mvvm) via Uno.Sdk implicit packages. -->
+    <UnoFeatures>CSharpMarkup;Mvvm;</UnoFeatures>
+    <RootNamespace>LockSys.Kiosk</RootNamespace>
+    <AssemblyName>LockSys.Kiosk</AssemblyName>
+    <ApplicationTitle>LockSys Kiosk</ApplicationTitle>
+    <ApplicationId>com.locksys.kiosk</ApplicationId>
+    <ApplicationDisplayVersion>0.0.0-scaffold</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationPublisher>LockSys</ApplicationPublisher>
+    <Description>LockSys kiosk surface powered by Uno Platform, C# Markup, and MVVM.</Description>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

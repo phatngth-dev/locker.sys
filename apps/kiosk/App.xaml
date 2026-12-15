@@ -1,0 +1,6 @@
+<!-- C# Markup mode: resources are built in code (see App.xaml.cs). This file declares the application class only. -->
+<Application
+    x:Class="LockSys.Kiosk.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+</Application>
