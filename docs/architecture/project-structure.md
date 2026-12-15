@@ -108,6 +108,7 @@ The scaffold carries assembly markers, module contract identifiers, and registra
 ## Related records
 
 - `docs/architecture/module-map.md`
+- `docs/architecture/building-blocks.md`
 - `docs/architecture/dependency-rules.md`
 - `docs/architecture/decisions/ADR-I-002-monorepo-layout.md`
 - `docs/architecture/decisions/ADR-I-003-aspire-dev-only.md`
